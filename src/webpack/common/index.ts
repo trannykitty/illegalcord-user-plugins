@@ -17,6 +17,7 @@
 */
 
 export * from "./components";
+export * from "./legacy";
 export * from "./menu";
 export * from "./modals";
 export * from "./react";

@@ -81,6 +81,35 @@ export const showToast: t.showToast = proxyLazyWebpack(() => {
     return logger.log.bind(logger);
 });
 
+/** Compatibility wrapper for the legacy `Toasts` API used by older plugins. */
+let _toastCounter = 0;
+export const Toasts = {
+    show: (data: {
+        message?: string;
+        text?: string;
+        type?: "SUCCESS" | "FAILURE" | "MESSAGE" | "INFO";
+        id?: string;
+        options?: { position?: "BOTTOM" | "TOP" };
+    }) => {
+        showToast({
+            text: data.message ?? data.text ?? "",
+            variant: data.type === "FAILURE" ? "critical" : data.type === "SUCCESS" ? "success" : "default",
+            position: data.options?.position === "TOP" ? "top" : "bottom",
+        });
+    },
+    Type: {
+        SUCCESS: "SUCCESS",
+        FAILURE: "FAILURE",
+        MESSAGE: "MESSAGE",
+        INFO: "INFO",
+    },
+    genId: () => `toast-${++_toastCounter}-${Date.now()}`,
+    Position: {
+        BOTTOM: "BOTTOM",
+        TOP: "TOP",
+    },
+};
+
 export const UserUtils = {
     getUser: findByCodeLazy(".USER(")
 };

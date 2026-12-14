@@ -65,12 +65,14 @@ export default definePlugin({
             find: "_doIdentify(){",
             replacement: [
                 {
-                    match: /window._ws=null,null!=\i/,
-                    replace: "false"
+                    match: /window\._ws=null,null!=\i/,
+                    replace: "false",
+                    noWarn: true
                 },
                 {
                     match: /(?<="GatewaySocket"\)\}\),properties:)(\i)/,
-                    replace: "{...$1,...$self.getPlatform(true)}"
+                    replace: "{...$1,...$self.getPlatform(true)}",
+                    noWarn: true
                 },
             ]
         }

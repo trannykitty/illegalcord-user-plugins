@@ -27,3 +27,12 @@ export function Heading<T extends HeadingTag = "h5">(props: HeadingProps<T>) {
         </Text>
     );
 }
+
+/* Deprecated heading aliases kept for plugins that still import the old components */
+export function HeadingSecondary(props: HeadingProps<"h3">) {
+    return <Heading tag="h3" {...props} />;
+}
+
+export function HeadingTertiary(props: HeadingProps<"h4">) {
+    return <Heading tag="h4" {...props} />;
+}
