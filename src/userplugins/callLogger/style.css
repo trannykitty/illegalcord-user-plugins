@@ -1,0 +1,161 @@
+.call-log-scroller {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Discord-style day separator, e.g. "November 5, 2026" with lines on either side */
+.call-log-day-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0 2px;
+    color: var(--text-muted, rgba(0, 0, 0, 0.45));
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.call-log-day-divider::before,
+.call-log-day-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--background-modifier-accent, rgba(0, 0, 0, 0.1));
+}
+
+.call-log-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--background-modifier-hover, rgba(0, 0, 0, 0.05));
+    transition: background 0.1s ease;
+    cursor: pointer;
+}
+
+.call-log-entry:hover {
+    background: var(--background-modifier-selected, rgba(0, 0, 0, 0.08));
+}
+
+.call-log-copy-hint {
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    margin-left: 8px;
+}
+
+.call-log-entry:hover .call-log-copy-hint {
+    opacity: 1;
+}
+
+.call-log-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-normal, #000000);
+    min-width: 64px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--background-modifier-accent, rgba(0, 0, 0, 0.06));
+    user-select: all;
+}
+
+.call-log-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.call-log-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.call-log-mute-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, rgba(0, 0, 0, 0.45));
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.call-log-mute-count:hover {
+    text-decoration: underline;
+}
+
+.call-log-user {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--header-primary, #000000);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.call-log-type {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--header-secondary, rgba(0, 0, 0, 0.6));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.call-log-detail {
+    font-size: 12px;
+    color: var(--text-muted, rgba(0, 0, 0, 0.4));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Duration badge, e.g. "muted for 5m 32s" on unmute/undeafen entries */
+.call-log-duration {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, rgba(0, 0, 0, 0.5));
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: var(--background-modifier-accent, rgba(0, 0, 0, 0.06));
+}
+
+/* Event type color accents */
+.call-log-type.join { color: var(--brand-experiment, #5865f2); }
+.call-log-type.leave { color: #ed4245; }
+.call-log-type.move { color: #faa81a; }
+.call-log-type.server_mute,
+.call-log-type.server_unmute,
+.call-log-type.server_deafen,
+.call-log-type.server_undeafen { color: #f04747; }
+.call-log-type.self_mute,
+.call-log-type.self_unmute,
+.call-log-type.self_deafen,
+.call-log-type.self_undeafen,
+.call-log-type.self_video_on,
+.call-log-type.self_video_off,
+.call-log-type.self_stream_start { color: #5865f2; }
+
+.call-log-type.self_stream_stop { color: #ed4245; }
+
+.call-log-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted, rgba(0, 0, 0, 0.4));
+    font-size: 14px;
+    text-align: center;
+    padding: 40px 20px;
+}
