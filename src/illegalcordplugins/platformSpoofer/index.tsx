@@ -70,8 +70,8 @@ export default definePlugin({
                     noWarn: true
                 },
                 {
-                    match: /(?<="GatewaySocket"\)\}\),properties:)(\i)/,
-                    replace: "{...$1,...$self.getPlatform(true)}",
+                    match: /(properties:)(\i)(?=,\s*(?:presence|compress|clientState|capabilities)\b)/,
+                    replace: "$1{...$2,...$self.getPlatform(true)}",
                     noWarn: true
                 },
             ]

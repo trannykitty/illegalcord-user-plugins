@@ -2,8 +2,9 @@
  * PlatformSpoofer v2 - User Plugin
  * Spoof what platform or device you're on
  *
- * Fixed version: safe patch with noWarn on both replacements,
- * no broad identify-payload rewrite (prevents logout loop).
+ * Fixed version: flexible properties match that anchors on identify
+ * payload fields (presence/compress/clientState/capabilities) instead
+ * of the brittle "GatewaySocket" prefix, which Discord changes often.
  */
 
 import { definePluginSettings } from "@api/Settings";
@@ -71,8 +72,8 @@ export default definePlugin({
                     noWarn: true
                 },
                 {
-                    match: /(?<="GatewaySocket"\)\)\),properties:)(\i)/,
-                    replace: "{...$1,...$self.getPlatform(true)}",
+                    match: /(properties:)(\i)(?=,\s*(?:presence|compress|clientState|capabilities)\b)/,
+                    replace: "$1{...$2,...$self.getPlatform(true)}",
                     noWarn: true
                 },
             ]
